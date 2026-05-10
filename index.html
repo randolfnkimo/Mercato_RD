@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronostics Restructuration R&D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="modal-overlay">
+        <div class="login-box">
+            <h2>Connexion au Mercato R&D</h2>
+            <p>Saisissez vos identifiants pour initialiser et sauvegarder votre grille de pronostics.</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="pseudo">Pseudo</label>
+                    <input type="text" id="pseudo" required placeholder="Ex: JeanDupont">
+                </div>
+                <div class="input-group">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" required placeholder="jean.dupont@entreprise.com">
+                </div>
+                <button type="submit">Commencer mes pronostics</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="leaderboard-modal" class="modal-overlay hidden">
+        <div class="modal-box large-box">
+            <div class="modal-header">
+                <h2>🏆 Classement Général & Calcul des Scores</h2>
+                <button id="close-leaderboard" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="info-text">
+                    Les scores sont calculés en comparant les grilles des joueurs avec la <strong>Composition Finale Officielle</strong>. 
+                    <br><span class="badge-low">Attendu : 10 pts</span> | <span class="badge-std">Standard : 25 pts</span> | <span class="badge-high">Audacieux (Improbable) : 60 pts</span>
+                </p>
+                <div class="table-responsive">
+                    <table id="scores-table">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Joueur</th>
+                                <th>Bons Matchs</th>
+                                <th>Score Total</th>
+                                <th>Détail des points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <header>
+            <div class="header-content">
+                <h1>Pronostics : Restructuration R&D</h1>
+                <p class="subtitle">Glissez les collaborateurs vers leurs futurs postes cibles (Renommez les profils mystères directement dans leurs rectangles)</p>
+            </div>
+            <div class="header-actions">
+                <button id="btn-show-scores" class="btn-primary">🏆 Voir le Classement</button>
+                <div class="user-profile">
+                    <span id="display-user">Connecté : ...</span>
+                    <button id="logout-btn" class="btn-secondary">Déconnexion</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-container">
+            
+            <div class="pool-container">
+                <h2>Collaborateurs à placer</h2>
+                <div class="employees-grid drop-zone generic-zone" id="pool-zone">
+                    </div>
+            </div>
+
+            <div class="target-container">
+                
+                <div class="org-level level-dir">
+                    <div class="slot-box manager-slot" id="slot-dir">
+                        <span class="slot-label">Dir R&D</span>
+                    </div>
+                </div>
+
+                <div class="org-connector-horizontal"></div>
+
+                <div class="org-columns">
+                    
+                    <div class="org-pillar pillar-side">
+                        <div class="slot-box manager-slot" id="slot-rtie">
+                            <span class="slot-label">RTIE* x1</span>
+                        </div>
+                    </div>
+
+                    <div class="org-pillar">
+                        <div class="pillar-head slot-box manager-slot" id="slot-lead-vv">
+                            <span class="slot-label">Lead Fiabilité & V&V</span>
+                        </div>
+                    </div>
+
+                    <div class="org-pillar pillar-main">
+                        <div class="pillar-head slot-box manager-slot" id="slot-lead-hopital">
+                            <span class="slot-label">Lead Hôpital</span>
+                        </div>
+                        <div class="pillar-body">
+                            <div class="slot-box specific-slot" id="h-elec-arc"><span class="slot-label">Elec - Archi</span></div>
+                            <div class="slot-box specific-slot" id="h-meca-arc"><span class="slot-label">Méca - Archi</span></div>
+                            <div class="slot-box specific-slot" id="h-meca-ing"><span class="slot-label">Méca - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="h-sw-ing"><span class="slot-label">SW - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="h-sw-ingsen"><span class="slot-label">SW - Ingé Sén</span></div>
+                            <div class="slot-box specific-slot" id="h-sw-resplot"><span class="slot-label">SW - Resp Lot</span></div>
+                            <div class="slot-box specific-slot" id="h-syst-ing1"><span class="slot-label">Syst - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="h-syst-ing2"><span class="slot-label">Syst - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="h-syst-ing3"><span class="slot-label">Syst - Ingé</span></div>
+                        </div>
+                    </div>
+
+                    <div class="org-pillar pillar-main">
+                        <div class="pillar-head slot-box manager-slot" id="slot-lead-urgences">
+                            <span class="slot-label">Lead Urgences</span>
+                        </div>
+                        <div class="pillar-body">
+                            <div class="slot-box specific-slot" id="u-elec-arc"><span class="slot-label">Elec - Archi</span></div>
+                            <div class="slot-box specific-slot" id="u-meca-arc"><span class="slot-label">Méca - Archi</span></div>
+                            <div class="slot-box specific-slot" id="u-meca-tech"><span class="slot-label">Méca - Tech</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-arc1"><span class="slot-label">SW - Archi</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-arc2"><span class="slot-label">SW - Archi</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-ing1"><span class="slot-label">SW - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-ing2"><span class="slot-label">SW - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-ing3"><span class="slot-label">SW - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-ing4"><span class="slot-label">SW - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-sw-ingsen"><span class="slot-label">SW - Ingé Sén</span></div>
+                            <div class="slot-box specific-slot" id="u-syst-ing1"><span class="slot-label">Syst - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-syst-ing2"><span class="slot-label">Syst - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="u-syst-ing3"><span class="slot-label">Syst - Ingé</span></div>
+                        </div>
+                    </div>
+
+                    <div class="org-pillar pillar-main">
+                        <div class="pillar-head slot-box manager-slot" id="slot-lead-dfm">
+                            <span class="slot-label">Lead DFM / VIPR</span>
+                        </div>
+                        <div class="pillar-body">
+                            <div class="slot-box specific-slot" id="d-elec-ing"><span class="slot-label">Elec - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="d-meca-arc"><span class="slot-label">Méca - Archi</span></div>
+                            <div class="slot-box specific-slot" id="d-meca-ing"><span class="slot-label">Méca - Ingé</span></div>
+                            <div class="slot-box specific-slot" id="d-sw-arc"><span class="slot-label">SW - Archi</span></div>
+                        </div>
+                    </div>
+
+                    <div class="org-pillar pillar-others">
+                        <div class="other-box">
+                            <h4>Transfer Indus</h4>
+                            <div class="drop-zone generic-zone mini-zone" id="zone-transfer-indus"></div>
+                        </div>
+                        <div class="other-box">
+                            <h4>Expat V&V Inde</h4>
+                            <div class="drop-zone generic-zone mini-zone" id="zone-expat-vv-inde"></div>
+                        </div>
+                        <div class="other-box">
+                            <h4>Chargé de mission</h4>
+                            <div class="drop-zone generic-zone mini-zone" id="zone-charge-de-mission"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="wide-block block-vv">
+                    <div class="wide-block-title">Pôle Transverse : Prototypage / Système / V&V (11 postes)</div>
+                    <div class="wide-block-slots">
+                        <div class="slot-box specific-slot" id="vv-proto"><span class="slot-label">Prototypiste</span></div>
+                        <div class="slot-box specific-slot" id="vv-syst-arc"><span class="slot-label">Système - Architecte</span></div>
+                        <div class="slot-box specific-slot" id="vv-syst-arcsdf"><span class="slot-label">Système - Archi SDF</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing1"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing2"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing3"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing4"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing5"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing6"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-ing7"><span class="slot-label">V&V - Ingénieur</span></div>
+                        <div class="slot-box specific-slot" id="vv-tech"><span class="slot-label">V&V - Technicien</span></div>
+                    </div>
+                </div>
+
+                <div class="wide-block block-cop">
+                    <div class="wide-block-title">CoP</div>
+                    <div class="wide-block-slots justify-center">
+                        <div class="slot-box specific-slot" id="cop-1"><span class="slot-label">CoP Member x1</span></div>
+                        <div class="slot-box specific-slot" id="cop-2"><span class="slot-label">CoP Member x1</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
